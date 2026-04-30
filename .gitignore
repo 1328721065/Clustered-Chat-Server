@@ -1,0 +1,38 @@
+# --- 1. 编译产物（最核心，必须忽略） ---
+*.o
+*.obj
+*.so
+*.a
+*.lib
+*.dll
+*.exe
+*.out
+
+# --- 2. 构建目录（CMake 生成的“垃圾”） ---
+# 我们通常使用 mkdir build && cd build && cmake ..
+# 所有的中间过程都在这里，绝对不要上传
+build/
+[Bb]uild/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+install_manifest.txt
+
+# --- 3. 最终生成的二进制程序 ---
+# 根据你之前的设置，可执行文件都在 bin 目录下
+bin/
+
+# --- 4. IDE 配置文件 ---
+# VSCode 的个人设置（比如你的编译器路径、调试配置）
+# 换台电脑这些路径就变了，所以不传
+.vscode/
+.vs/
+*.swp
+*.swo
+
+# --- 5. 数据库与日志 ---
+# 如果你以后加了日志文件输出
+*.log
+# 数据库临时文件或备份
+*.sql.bak
