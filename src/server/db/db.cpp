@@ -1,9 +1,9 @@
 #include "server/db/db.h"
+#include "server/db/password.h"
 #include <muduo/base/Logging.h>
 
 static string server = "127.0.0.1";
 static string user = "root";
-static string password = "123456";
 static string dbname = "chat";
 
 MySQL::MySQL()
@@ -21,13 +21,18 @@ MySQL::~MySQL()
 
 bool MySQL::connect()
 {
-    MYSQL *p = mysql_real_connect(_conn, server.c_str(), user.c_str(), password.c_str(), dbname.c_str(), 3306, nullptr, 0);
+    const char *password = chatDatabasePassword();
+    if (!_conn || !password)
+        return false;
+
+    MYSQL *p = mysql_real_connect(_conn, server.c_str(), user.c_str(), password, dbname.c_str(), 3306, nullptr, 0);
     if (p != nullptr)
     {
         mysql_query(_conn, "set names utf8");
         LOG_INFO << "connect mysql success!";
         return true;
     }
+    return false;
 }
 
 bool MySQL::update(string sql)

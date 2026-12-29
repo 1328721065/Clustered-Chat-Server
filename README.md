@@ -60,7 +60,16 @@ cmake --build build --parallel
 ### 启动前准备
 
 1. 在本机启动 Redis。当前 [Redis 适配层](src/server/redis/redis.cpp) 连接 `127.0.0.1:6379`。
-2. 准备独立的 MySQL 测试库，在本地副本中核对 [数据库连接设置](src/server/db/db.cpp)。不要使用真实账户数据或提交本地凭据。
+2. 准备独立的 MySQL 测试库，在本地副本中核对 [数据库连接设置](src/server/db/db.cpp)。服务端从进程环境变量 `CHAT_DB_PASSWORD` 读取密码，未设置或为空时会在启动监听前退出。不要使用真实账户数据或提交本地凭据。
+
+   在启动每个服务端节点的 Bash 会话中输入测试密码，避免将密码写进命令历史。测试结束后执行 `unset CHAT_DB_PASSWORD` 或关闭会话。
+
+   ```bash
+   IFS= read -r -s -p '测试库密码: ' CHAT_DB_PASSWORD
+   echo
+   export CHAT_DB_PASSWORD
+   ```
+
 3. 仓库没有附带建表脚本。按 [模型层](src/server/model) 的查询准备以下表，注意 `SELECT *` 的取值顺序和未指定列名的插入语句。
 
 | 表 | 模型使用的列 |
